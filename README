@@ -1,0 +1,42 @@
+## Descrição
+Este projeto foi desenvolvido como resposta a um desafio técnico com o objetivo de criar uma automação simples em Python que integra o Supabase com a Z-API para envio de mensagens via WhatsApp.
+
+Objetivo do desafio
+Criar um código em Python que:
+- Leia pessoas cadastradas em uma tabela no Supabase
+- Envie uma mensagem via Z-API para cada contato
+- Personalize a mensagem com o nome do contato
+- Envie para no máximo 3 contatos
+- Utilize variáveis de ambiente para credenciais
+
+Funcionamento do sistema
+
+O script realiza os seguintes passos:
+
+1. Conecta ao Supabase utilizando URL e chave de acesso.
+2. Busca até 3 registros da tabela `contatos`.
+3. Para cada contato retornado:
+   - Extrai o nome e telefone
+   - Monta a mensagem personalizada:
+     ```
+     "Olá, <nome_contato> tudo bem com você?"
+     ```
+   - Envia a mensagem via requisição POST para a Z-API.
+4. Exibe no terminal o status da requisição e resposta da API.
+
+Estrutura da tabela no Supabase
+
+A tabela `contatos` possui os seguintes campos:
+
+- `id`: identificador do contato
+- `nome`: nome da pessoa
+- `telefone`: número de WhatsApp
+
+Variáveis de ambiente utilizadas
+
+O projeto utiliza um arquivo `.env` com as seguintes variáveis:
+- SUPABASE_URL
+- SUPABASE_KEY
+- ZAPI_INSTANCE_ID
+- ZAPI_TOKEN
+- ZAPI_CLIENT_TOKEN
